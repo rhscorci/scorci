@@ -1,6 +1,8 @@
 "use client"
 
 import Link from "next/link"
+
+import { ContractAddressChip } from "@/components/marketing/contract-address-chip"
 import { useEffect, useState } from "react"
 import {
   siClaude,
@@ -157,6 +159,7 @@ export function ScorciHome({
                 Watch the demo
               </Link>
             </div>
+            <ContractAddressChip hideEmpty className="ks-hero-ca" />
           </div>
         </div>
       </section>

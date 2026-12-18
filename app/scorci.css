@@ -3039,3 +3039,14 @@ li[data-state="pending"] .ks-run-label {
     animation: none;
   }
 }
+
+/* ── $SCRC address under the hero buttons ── */
+.ks-hero-ca {
+  margin-top: 18px;
+}
+.ks-hero-ca .pp-ca-long {
+  display: none;
+}
+.ks-hero-ca .pp-ca-short {
+  display: inline;
+}
