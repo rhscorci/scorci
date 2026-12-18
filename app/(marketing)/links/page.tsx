@@ -1,8 +1,13 @@
-import { AtSign, Link2 } from "lucide-react"
+import { AtSign, Code2, Link2, Package } from "lucide-react"
 
 import { ContractAddressChip } from "@/components/marketing/contract-address-chip"
 import { BRAND } from "@/lib/brand"
-import { CONTACT_EMAIL, X_HANDLE } from "@/lib/official-links"
+import {
+  CONTACT_EMAIL,
+  GITHUB_REPO_URL,
+  NPM_PACKAGE_URL,
+  X_HANDLE,
+} from "@/lib/official-links"
 import { pageMetadata } from "@/lib/site"
 
 export const metadata = pageMetadata({
@@ -33,6 +38,18 @@ export default function LinksPage() {
       label: "X",
       value: X_HANDLE ? `@${X_HANDLE}` : "",
       href: X_HANDLE ? `https://x.com/${X_HANDLE}` : "",
+    },
+    {
+      icon: Code2,
+      label: "GitHub",
+      value: GITHUB_REPO_URL.replace(/^https:\/\//, ""),
+      href: GITHUB_REPO_URL,
+    },
+    {
+      icon: Package,
+      label: "npm",
+      value: NPM_PACKAGE_URL ? "npx scorci-cli" : "",
+      href: NPM_PACKAGE_URL,
     },
     {
       icon: Link2,
