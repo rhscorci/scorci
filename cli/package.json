@@ -12,7 +12,15 @@
     "mcp"
   ],
   "homepage": "https://scorci.cloud",
+  "bugs": {
+    "url": "https://github.com/rhscorci/scorci/issues"
+  },
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rhscorci/scorci.git",
+    "directory": "cli"
+  },
   "bin": {
     "scorci": "bin/scorci.mjs",
     "scorci-cli": "bin/scorci.mjs"
