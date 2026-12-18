@@ -17,7 +17,7 @@ import {
 } from "@/components/scorci/demos"
 import { Mosaic } from "@/components/scorci/mosaic"
 import { ATHENA, BAY } from "@/components/scorci/scenes"
-import { KsXLink } from "@/components/scorci/chrome"
+import { KsXLink, KsGitHubLink } from "@/components/scorci/chrome"
 import { X_HANDLE } from "@/lib/official-links"
 import { FeatureStage } from "@/components/scorci/stage"
 
@@ -125,6 +125,7 @@ export function ScorciHome({
         </nav>
         <div className="ks-nav-end">
           <KsXLink />
+          <KsGitHubLink />
           <Link href="/auth/sign-up" className="ks-pill ks-pill-soft">
             Start free
           </Link>

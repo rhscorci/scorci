@@ -2,7 +2,7 @@
 export const CONTACT_EMAIL: string = ""
 export const X_HANDLE: string = "scorci_"
 export const DEV_X_HANDLE: string = ""
-export const GITHUB_REPO_URL: string = ""
+export const GITHUB_REPO_URL: string = "https://github.com/rhscorci/scorci"
 export const NPM_PACKAGE_URL: string = ""
 
 type ConnectLink = {
