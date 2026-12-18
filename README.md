@@ -17,6 +17,7 @@
 <p>
   <a href="https://scorci.cloud">scorci.cloud</a> ·
   <a href="https://x.com/scorci_">X</a> ·
+  <a href="https://www.npmjs.com/package/scorci-cli">npm</a> ·
   <a href="#overview">Overview</a> ·
   <a href="#architecture">Architecture</a> ·
   <a href="#app-surfaces">App</a> ·
