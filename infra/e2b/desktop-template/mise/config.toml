@@ -1,0 +1,13 @@
+[tools]
+node = "24"
+pnpm = "latest"
+bun = "latest"
+glow = "latest"
+uv = "latest"
+ripgrep = "latest"
+
+[settings]
+yes = true
+auto_install = true
+not_found_auto_install = true
+idiomatic_version_file_enable_tools = ["node", "python"]

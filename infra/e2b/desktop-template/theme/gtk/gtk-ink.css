@@ -1,0 +1,52 @@
+/* Scorci Ink — GTK3 theme overrides */
+window,
+.background {
+  background-color: #12151b;
+  color: #f2f1ec;
+}
+
+headerbar,
+menubar,
+toolbar {
+  background-color: #212733;
+  color: #f2f1ec;
+  border-color: rgba(242, 241, 236, 0.12);
+}
+
+view,
+textview,
+textview text,
+treeview.view,
+iconview.view,
+scrolledwindow {
+  background-color: #1a1f28;
+  color: #f2f1ec;
+}
+
+entry {
+  background-color: #1a1f28;
+  color: #f2f1ec;
+  border-color: rgba(242, 241, 236, 0.24);
+}
+
+entry:focus {
+  border-color: #5b94ff;
+}
+
+button {
+  background-color: #212733;
+  color: #f2f1ec;
+  border-color: rgba(242, 241, 236, 0.24);
+}
+
+button.suggested-action {
+  background-color: #5b94ff;
+  color: #12151b;
+  border-color: #4b9cd3;
+}
+
+selection,
+*:selected {
+  background-color: #5b94ff;
+  color: #12151b;
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "endOfLine": "lf",
+  "semi": false,
+  "singleQuote": false,
+  "tabWidth": 2,
+  "trailingComma": "es5",
+  "printWidth": 80,
+  "ignorePatterns": [
+    "pnpm-lock.yaml",
+    "package-lock.json",
+    "yarn.lock",
+    ".env",
+    ".env.*",
+    "dist",
+    "coverage",
+    ".agents",
+    "infra",
+    "server/db/migrations",
+    "components/ui",
+    "components/auth",
+    "lib/auth"
+  ]
+}

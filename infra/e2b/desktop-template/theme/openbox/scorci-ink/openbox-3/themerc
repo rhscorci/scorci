@@ -1,0 +1,94 @@
+# Scorci Ink — Openbox 3 theme (matches [data-ink="ink"] in app/(marketing)/marketing.css)
+
+# Window geometry & borders
+border.width: 1
+window.client.padding.width: 0
+window.client.padding.height: 0
+padding.width: 10
+padding.height: 7
+window.handle.width: 0
+
+# Active & inactive border colors
+window.active.border.color: #5b94ff
+window.inactive.border.color: #2c323d
+window.active.client.color: #1a1f28
+window.inactive.client.color: #1a1f28
+
+# Titlebar
+window.active.title.bg: flat solid
+window.active.title.bg.color: #212733
+window.inactive.title.bg: flat solid
+window.inactive.title.bg.color: #1a1f28
+window.active.title.separator.color: #2c323d
+window.inactive.title.separator.color: #2c323d
+
+# Titlebar label
+window.active.label.bg: parentrelative
+window.active.label.text.color: #f2f1ec
+window.inactive.label.bg: parentrelative
+window.inactive.label.text.color: #98a2b3
+window.label.text.justify: left
+
+# Window buttons (valid Openbox 3 keys)
+window.active.button.unpressed.bg: parentrelative
+window.active.button.unpressed.image.color: #98a2b3
+window.active.button.pressed.bg: flat solid
+window.active.button.pressed.bg.color: #2c323d
+window.active.button.pressed.image.color: #f2f1ec
+window.active.button.hover.bg: flat solid
+window.active.button.hover.bg.color: #2a3140
+window.active.button.hover.image.color: #5b94ff
+window.active.button.disabled.bg: parentrelative
+window.active.button.disabled.image.color: #434954
+window.active.button.toggled.unpressed.bg: parentrelative
+window.active.button.toggled.unpressed.image.color: #5b94ff
+window.active.button.toggled.hover.bg: flat solid
+window.active.button.toggled.hover.bg.color: #2a3140
+window.active.button.toggled.hover.image.color: #5b94ff
+
+window.inactive.button.unpressed.bg: parentrelative
+window.inactive.button.unpressed.image.color: #5c6776
+window.inactive.button.pressed.bg: parentrelative
+window.inactive.button.pressed.image.color: #98a2b3
+window.inactive.button.hover.bg: flat solid
+window.inactive.button.hover.bg.color: #2a3140
+window.inactive.button.hover.image.color: #f2f1ec
+window.inactive.button.disabled.bg: parentrelative
+window.inactive.button.disabled.image.color: #434954
+
+# Menus
+menu.border.width: 1
+menu.border.color: #2c323d
+menu.overlap.x: -2
+menu.overlap.y: 0
+
+menu.title.bg: flat solid
+menu.title.bg.color: #212733
+menu.title.text.color: #98a2b3
+menu.title.text.justify: left
+
+menu.items.bg: flat solid
+menu.items.bg.color: #1a1f28
+menu.items.text.color: #f2f1ec
+menu.items.disabled.text.color: #5c6776
+
+menu.items.active.bg: flat solid
+menu.items.active.bg.color: #5b94ff
+menu.items.active.text.color: #12151b
+
+menu.separator.color: #2c323d
+menu.separator.width: 1
+menu.separator.padding.width: 8
+menu.separator.padding.height: 4
+
+# OSD
+osd.border.width: 1
+osd.border.color: #2c323d
+osd.bg: flat solid
+osd.bg.color: #1a1f28
+osd.label.bg: parentrelative
+osd.label.text.color: #f2f1ec
+osd.hilight.bg: flat solid
+osd.hilight.bg.color: #5b94ff
+osd.unhilight.bg: flat solid
+osd.unhilight.bg.color: #212733

@@ -1,0 +1,859 @@
+/* Scorci landing: bone paper, warm ink, lacquer red. Frosted porcelain glass over a studio sweep,
+   pills, the tile intro, the curtain reveals and the sticky panels the 3D scene scrolls under. */
+:root {
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.77, 0, 0.175, 1);
+  --spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --bone: #ffffff;
+  --paper: #ffffff;
+  --ink: #111111;
+  --red: #111111;
+  --red-hi: #000000;
+}
+html.cx-root {
+  color-scheme: light;
+  background: var(--bone);
+}
+html.cx-root body {
+  background: var(--bone);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+.cx {
+  font-family: var(--font-sans), "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  font-optical-sizing: auto;
+}
+.cx .font-mono,
+.cx code,
+.cx pre {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.cx ::selection {
+  background: rgba(216, 31, 53, 0.18);
+  color: var(--ink);
+}
+.cx :focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── type: Host Grotesk, light at display sizes, set tight; text at book weight ── */
+.display {
+  font-weight: 330;
+  font-size: clamp(3rem, 6.6vw, 6.4rem);
+  line-height: 0.96;
+  letter-spacing: -0.042em;
+}
+.display-2 {
+  font-weight: 360;
+  font-size: clamp(2.2rem, 4.2vw, 3.9rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+.lead {
+  font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+  line-height: 1.52;
+  letter-spacing: -0.006em;
+  font-weight: 400;
+}
+.body {
+  font-size: 15px;
+  line-height: 1.62;
+  letter-spacing: -0.002em;
+}
+.micro {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+.ink-grad {
+  background: linear-gradient(180deg, #1a1512 55%, #3a302a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ink-warm {
+  background: linear-gradient(92deg, #e2263b 0%, #b8172b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ink-dark {
+  background: linear-gradient(180deg, #1a1512 40%, #4a413b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@layer components {
+  /* ── porcelain glass ──
+   milky frosted body + a bright rim + a pointer sheen; in Chromium the backdrop is also bent by an SVG lens */
+  .lg {
+    position: relative;
+    isolation: isolate;
+    border-radius: var(--r, 28px);
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.62),
+      rgba(255, 255, 255, 0.34)
+    );
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
+    backdrop-filter: blur(22px) saturate(140%);
+    box-shadow:
+      inset 0 1px 0.5px rgba(255, 255, 255, 0.95),
+      inset 0 -1px 1px rgba(26, 21, 18, 0.04),
+      0 1px 2px rgba(26, 21, 18, 0.05),
+      0 28px 60px -34px rgba(60, 40, 30, 0.38);
+  }
+  .lg-liquid {
+    backdrop-filter: url(#liquid-lens) blur(16px) saturate(140%);
+  }
+  .lg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    z-index: 1;
+    background: linear-gradient(
+      140deg,
+      rgba(255, 255, 255, 1),
+      rgba(26, 21, 18, 0.05) 40%,
+      rgba(26, 21, 18, 0.03) 62%,
+      rgba(255, 255, 255, 0.8)
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+  .lg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 1;
+    background: radial-gradient(
+      260px circle at var(--mx, 25%) var(--my, -10%),
+      rgba(255, 255, 255, 0.55),
+      transparent 62%
+    );
+    transition: opacity 0.5s var(--ease);
+  }
+  .lg > * {
+    position: relative;
+    z-index: 2;
+  }
+  .lg-light {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.92),
+      rgba(255, 255, 255, 0.74)
+    );
+  }
+
+  /* ── pills ── */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 46px;
+    padding: 0 1.4rem;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    transition:
+      transform 0.5s var(--spring),
+      background-color 0.3s,
+      color 0.3s,
+      box-shadow 0.3s;
+  }
+  .pill:active {
+    transform: scale(0.96);
+  }
+  .pill-solid {
+    background: var(--ink);
+    color: var(--paper);
+    box-shadow:
+      0 12px 30px -14px rgba(216, 31, 53, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+  .pill-solid:hover {
+    background: var(--red);
+  }
+  .pill-glass {
+    color: var(--ink);
+  }
+  .pill-sm {
+    height: 36px;
+    padding: 0 1rem;
+    border-radius: 10px;
+    font-size: 13.5px;
+  }
+  .pill-dark {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .pill-dark:hover {
+    background: var(--red);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .pill-solid:hover,
+    .pill-glass:hover {
+      transform: translateY(-1px);
+    }
+  }
+
+  /* ── nav: floating porcelain capsule ── */
+  .nav-link {
+    position: relative;
+    padding: 0.45rem 0.85rem;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: rgba(26, 21, 18, 0.6);
+    transition:
+      color 0.3s,
+      background-color 0.3s;
+  }
+  .nav-link:hover {
+    color: var(--ink);
+  }
+  .nav-link[aria-current="true"] {
+    color: var(--ink);
+    background: rgba(26, 21, 18, 0.06);
+  }
+  .nav-link[aria-current="true"]::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 3px;
+    width: 4px;
+    height: 4px;
+    margin-left: -2px;
+    border-radius: 9px;
+    background: var(--red);
+  }
+  /* the official accounts: one porcelain strip, three keys split by hairlines */
+  .socials {
+    display: flex;
+    align-items: stretch;
+    height: 32px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.85),
+      rgba(241, 237, 231, 0.85)
+    );
+    box-shadow:
+      inset 0 1px 0 #fff,
+      0 0 0 1px rgba(26, 21, 18, 0.09),
+      0 4px 10px -7px rgba(60, 40, 30, 0.35);
+  }
+  .social-key {
+    display: grid;
+    place-items: center;
+    min-width: 32px;
+    padding: 0 9px;
+    color: rgba(26, 21, 18, 0.62);
+    transition:
+      color 0.2s,
+      background-color 0.2s;
+  }
+  .social-key + .social-key {
+    border-left: 1px solid rgba(26, 21, 18, 0.08);
+  }
+  .social-key:hover {
+    color: var(--red);
+    background: rgba(255, 255, 255, 0.7);
+  }
+  .social-key:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: -2px;
+  }
+  .social-npm {
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1;
+  }
+  @media (max-width: 400px) {
+    .socials {
+      height: 28px;
+    }
+    .social-key {
+      min-width: 28px;
+      padding: 0 7px;
+    }
+  }
+  .site-nav,
+  .site-nav * {
+    transition-property: color, background-color, box-shadow;
+    transition-duration: 0.4s;
+  }
+
+  /* fields on the paper section */
+  .field {
+    width: 100%;
+    height: 50px;
+    padding: 0 1rem;
+    border-radius: 14px;
+    background: #fff;
+    border: 1px solid #ddd6cc;
+    font-size: 16px;
+    color: var(--ink);
+    outline: none;
+    appearance: none;
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  .field:focus {
+    border-color: var(--red);
+    box-shadow: 0 0 0 4px rgba(216, 31, 53, 0.12);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--red);
+    box-shadow: 0 0 0 4px rgba(216, 31, 53, 0.1);
+  }
+  select.field {
+    background-image:
+      linear-gradient(45deg, transparent 50%, #7a6f67 50%),
+      linear-gradient(135deg, #7a6f67 50%, transparent 50%);
+    background-position:
+      calc(100% - 20px) 52%,
+      calc(100% - 15px) 52%;
+    background-size: 5px 5px;
+    background-repeat: no-repeat;
+    padding-right: 2.5rem;
+  }
+}
+
+/* ── intro: the mark settles, then a field of bone tiles turns away from the centre outwards ── */
+.intro {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  grid-template-rows: repeat(var(--rows), 1fr);
+}
+.intro-tile {
+  background: var(--bone);
+  transform-origin: 50% 50%;
+  transition:
+    transform 0.9s var(--ease-io),
+    opacity 0.9s var(--ease-io);
+  transition-delay: var(--d);
+  box-shadow: inset 0 0 0 0.5px rgba(26, 21, 18, 0.05);
+}
+.intro[data-phase="open"] .intro-tile {
+  transform: perspective(900px) rotateX(-90deg) scale(0.9);
+  opacity: 0;
+}
+.intro-mark {
+  transition:
+    opacity 0.5s ease,
+    transform 0.8s var(--ease);
+}
+.intro[data-phase="open"] .intro-mark {
+  opacity: 0;
+  transform: translateY(-14px) scale(0.94);
+}
+.intro-bar {
+  height: 1px;
+  width: 120px;
+  background: rgba(26, 21, 18, 0.12);
+  overflow: hidden;
+}
+.intro-bar > i {
+  display: block;
+  height: 100%;
+  background: var(--red);
+  transform-origin: 0 50%;
+}
+.intro .draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1.1s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.intro .mark-faces path {
+  opacity: 0;
+  animation: face-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes face-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.25px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.intro .mark-lines {
+  animation: lines-out 0.8s ease 1.5s forwards;
+}
+@keyframes lines-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* torch: a faint warm shade at the edges, lifted where the pointer is */
+.torch {
+  background: radial-gradient(
+    circle 700px at var(--tx, 64%) var(--ty, 42%),
+    rgba(60, 40, 30, 0) 0%,
+    rgba(60, 40, 30, 0) 50%,
+    rgba(60, 40, 30, 0.06) 100%
+  );
+}
+
+/* the clients band: the scene goes quiet behind a frosted strip */
+.marquee-band {
+  background: linear-gradient(
+    180deg,
+    rgba(239, 235, 228, 0),
+    rgba(239, 235, 228, 0.7) 30%,
+    rgba(239, 235, 228, 0.7) 70%,
+    rgba(239, 235, 228, 0)
+  );
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+  backdrop-filter: blur(18px) saturate(120%);
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent,
+    #000 22%,
+    #000 78%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    180deg,
+    transparent,
+    #000 22%,
+    #000 78%,
+    transparent
+  );
+}
+
+/* panels: sticky stages on desktop, stacked on phones with room above for the 3D */
+@layer components {
+  .panel-inner {
+    min-height: 100svh;
+    padding-top: 40svh;
+  }
+  @media (min-width: 1024px) {
+    .panel {
+      height: var(--h);
+    }
+    .panel-inner {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      min-height: 0;
+      padding-top: 0;
+    }
+  }
+}
+
+/* the headline is uncovered line by line, a curtain drawn up from the baseline */
+.hero-line > span {
+  clip-path: inset(0 0 100% 0);
+  transform: translateY(22%);
+  transition:
+    clip-path 1.25s var(--ease-io),
+    transform 1.25s var(--ease);
+}
+.ready .hero-line > span {
+  clip-path: inset(0 0 -10% 0);
+  transform: none;
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  background: var(--red);
+  box-shadow: 0 0 0 0 rgba(216, 31, 53, 0.55);
+  animation: live 1.6s infinite;
+}
+@keyframes live {
+  70% {
+    box-shadow: 0 0 0 7px rgba(216, 31, 53, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(216, 31, 53, 0);
+  }
+}
+
+.menu[data-open="true"] {
+  animation: menu-in 0.55s var(--ease);
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx *,
+  .cx *::before,
+  .cx *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .hero-line > span {
+    clip-path: none;
+    transform: none;
+  }
+  .tick-track {
+    animation: none;
+  }
+}
+
+/* the landing brings its own ground: the shell's grey paper steps aside */
+
+/* ── hero: stacked under the cube on phones and tall screens; on wide screens the cube is centred
+   and the headline is split around it (matches layoutFor's "wide" in Scene3D: aspect >= 1.15);
+   the right edge keeps clear of the section rail ── */
+.hero {
+  width: 100%;
+  max-width: 600px;
+  padding-top: 2.5rem;
+}
+.hero-head {
+  margin-top: 0;
+}
+.hero-foot .lead {
+  margin-top: 1.5rem;
+}
+.hero-idle {
+  margin-top: 2.5rem;
+}
+@media (min-width: 1024px) and (min-aspect-ratio: 23/20) {
+  .hero {
+    position: relative;
+    max-width: none;
+    height: 100%;
+    padding: 0;
+  }
+  .hero-head {
+    position: absolute;
+    inset: 47% 2.5rem auto 0;
+    margin: 0;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+    font-size: clamp(3.4rem, 5.6vw, 7rem);
+  }
+  .hero-head > span:last-child {
+    text-align: right;
+  }
+  .hero-foot {
+    position: absolute;
+    left: 0;
+    right: 2.5rem;
+    bottom: 44px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 3rem;
+  }
+  .hero-foot .lead {
+    margin-top: 0;
+  }
+  .hero-idle {
+    margin-top: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+  }
+  .hero-idle > p {
+    max-width: 340px;
+  }
+  .idle-top,
+  .idle-row,
+  .idle-fuse {
+    justify-content: flex-end;
+  }
+}
+
+/* ── the ticker: an ink plate with the label, and the clients crawling past it inside a porcelain strip ── */
+.tick {
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  padding: 5px;
+}
+.tick-plate {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0 clamp(0.9rem, 1.6vw, 1.25rem);
+  border-radius: 11px;
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow:
+    0 10px 24px -14px rgba(26, 21, 18, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.tick-title {
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.tick-count {
+  font-size: 11.5px;
+  color: rgba(248, 246, 241, 0.6);
+  white-space: nowrap;
+}
+.tick-count .tnum {
+  color: #ff5a6c;
+}
+.tick-window {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 5%,
+    #000 92%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 5%,
+    #000 92%,
+    transparent
+  );
+}
+.tick-track {
+  display: flex;
+  width: max-content;
+  animation: tick 46s linear infinite;
+}
+.tick:hover .tick-track {
+  animation-play-state: paused;
+}
+@keyframes tick {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.tick-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 0 0.7rem clamp(1rem, 1.8vw, 1.5rem);
+  font-size: clamp(1.05rem, 1.35vw, 1.3rem);
+  font-weight: 330;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  line-height: 1;
+}
+.tick-key {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  color: var(--red);
+  background: linear-gradient(180deg, #fff, #f1ede7);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 0 0 1px rgba(26, 21, 18, 0.08),
+    0 6px 12px -8px rgba(60, 40, 30, 0.45);
+}
+.tick-sep {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  margin-left: clamp(1rem, 1.8vw, 1.5rem);
+}
+@media (max-width: 560px) {
+  .tick-plate {
+    padding: 0 0.9rem;
+  }
+  .tick-count {
+    display: none;
+  }
+  .tick-key {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+  }
+}
+@media (min-width: 1024px) {
+  .tick {
+    margin-right: 2.5rem;
+  }
+}
+
+/* ── the visit: an instrument, not a capsule. Light numerals for time awake, a fuse of minute squares ── */
+.idle {
+  color: var(--ink);
+}
+.idle-top {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 12.5px;
+  color: rgba(26, 21, 18, 0.6);
+}
+.idle-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  background: rgba(26, 21, 18, 0.3);
+}
+.idle-row {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 0.35rem;
+}
+.idle-clock {
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.idle[data-paused] .idle-clock {
+  color: rgba(26, 21, 18, 0.45);
+}
+.idle-btn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  color: var(--ink);
+  background: linear-gradient(180deg, #fff, #f1ede7);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 0 0 1px rgba(26, 21, 18, 0.1),
+    0 6px 12px -8px rgba(60, 40, 30, 0.45);
+  transition:
+    color 0.2s,
+    background-color 0.2s;
+}
+.idle-btn:hover {
+  color: var(--red);
+}
+.idle-btn:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+.idle[data-paused] .idle-btn {
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 0 8px 16px -10px rgba(26, 21, 18, 0.7);
+}
+.idle-fuse {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 0.85rem;
+}
+.idle-cells {
+  display: flex;
+  gap: 3px;
+}
+.idle-cells i {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: rgba(26, 21, 18, 0.1);
+  overflow: hidden;
+}
+.idle-cells i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--red);
+  transform-origin: left;
+  transform: scaleX(var(--f));
+  transition: transform 0.4s linear;
+}
+.idle-left {
+  font-size: 12.5px;
+  color: rgba(26, 21, 18, 0.55);
+  white-space: nowrap;
+}
+.idle-left b {
+  font-weight: 600;
+  color: var(--red);
+}
+.idle-note {
+  margin-top: 0.85rem;
+  max-width: 440px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: rgba(26, 21, 18, 0.45);
+}
+
+/* Scorci: flat white sheets instead of porcelain glass, round ink pills */
+@layer components {
+  .lg,
+  .lg-light {
+    background: #fff;
+    border: 1px solid var(--line, #ebebeb);
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .lg::before,
+  .lg::after {
+    display: none;
+  }
+  .pill,
+  .pill-sm {
+    border-radius: 999px;
+  }
+  .pill-solid,
+  .pill-dark {
+    background: #141414;
+    color: #fff;
+    box-shadow: none;
+  }
+  .pill-solid:hover,
+  .pill-dark:hover {
+    background: #000;
+  }
+}

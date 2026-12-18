@@ -1,0 +1,52 @@
+/* Scorci Paper — GTK3 theme overrides */
+window,
+.background {
+  background-color: #faf9f5;
+  color: #161b22;
+}
+
+headerbar,
+menubar,
+toolbar {
+  background-color: #f3f2ec;
+  color: #161b22;
+  border-color: rgba(22, 27, 34, 0.12);
+}
+
+view,
+textview,
+textview text,
+treeview.view,
+iconview.view,
+scrolledwindow {
+  background-color: #ffffff;
+  color: #161b22;
+}
+
+entry {
+  background-color: #ffffff;
+  color: #161b22;
+  border-color: rgba(22, 27, 34, 0.24);
+}
+
+entry:focus {
+  border-color: #2b6ce6;
+}
+
+button {
+  background-color: #f3f2ec;
+  color: #161b22;
+  border-color: rgba(22, 27, 34, 0.24);
+}
+
+button.suggested-action {
+  background-color: #2b6ce6;
+  color: #ffffff;
+  border-color: #1a4eb8;
+}
+
+selection,
+*:selected {
+  background-color: #2b6ce6;
+  color: #ffffff;
+}

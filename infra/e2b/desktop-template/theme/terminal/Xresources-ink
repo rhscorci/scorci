@@ -1,0 +1,10 @@
+XTerm*faceName: JetBrains Mono
+XTerm*faceSize: 10
+XTerm*renderFont: true
+XTerm*background: #1a1f28
+XTerm*foreground: #f2f1ec
+XTerm*cursorColor: #5b94ff
+XTerm*highlightColor: #5b94ff
+XTerm*highlightTextColor: #12151b
+XTerm*internalBorder: 12
+XTerm*selectToClipboard: true

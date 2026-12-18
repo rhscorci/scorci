@@ -1,0 +1,98 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "ignorePatterns": ["components/ui/**", "components/auth/**", "lib/auth/**"],
+  "overrides": [
+    {
+      "files": ["app/**", "components/**", "lib/**"],
+      "excludeFiles": [
+        "app/api/**",
+        "app/mcp/**",
+        "app/settings/**",
+        "app/organization/**",
+        "app/(authenticated)/**",
+        "app/.well-known/**",
+        "lib/**/*.server.ts"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "@/server",
+                "allowTypeImports": true,
+                "message": "Client code cannot import @/server."
+              },
+              {
+                "name": "@/env.server",
+                "message": "Client code cannot import @/env.server."
+              },
+              {
+                "name": "server-only",
+                "message": "Client code cannot import server-only."
+              },
+              {
+                "name": "pg",
+                "message": "Client code cannot import pg."
+              },
+              {
+                "name": "drizzle-orm",
+                "message": "Client code cannot import drizzle-orm."
+              }
+            ],
+            "patterns": [
+              {
+                "group": ["@/server/**"],
+                "allowTypeImports": true,
+                "message": "Client code cannot import @/server/**."
+              },
+              {
+                "group": ["drizzle-orm", "drizzle-orm/**"],
+                "message": "Client code cannot import drizzle-orm."
+              },
+              {
+                "group": ["**/*.server", "**/*.server.*"],
+                "message": "Client code cannot import *.server modules."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "server/**",
+        "lib/**/*.server.ts",
+        "env.server.ts",
+        "drizzle.config.ts"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "@/lib/eden",
+                "message": "Server code cannot import the client treaty @/lib/eden."
+              },
+              {
+                "name": "@/lib/auth-client",
+                "message": "Server code cannot import @/lib/auth-client."
+              }
+            ],
+            "patterns": [
+              {
+                "group": ["@/app", "@/app/**"],
+                "message": "Server code cannot import @/app/**."
+              },
+              {
+                "group": ["@/components", "@/components/**"],
+                "message": "Server code cannot import @/components/**."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "scorci-cli",
+  "version": "0.1.0",
+  "description": "Let agents work. Keep control. Connect any MCP client to a Scorci cloud desktop.",
+  "keywords": [
+    "ai-agents",
+    "claude",
+    "cloud-desktop",
+    "codex",
+    "computer-use",
+    "cursor",
+    "mcp"
+  ],
+  "homepage": "https://scorci.cloud",
+  "license": "MIT",
+  "bin": {
+    "scorci": "bin/scorci.mjs",
+    "scorci-cli": "bin/scorci.mjs"
+  },
+  "files": [
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,89 @@
+name: desktop image
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - devel
+    paths:
+      - infra/e2b/desktop-template/**
+      - .github/workflows/desktop-image.yml
+
+concurrency:
+  group: desktop-image-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash -euo pipefail {0}
+
+jobs:
+  load:
+    runs-on: [self-hosted, scorci-host]
+    env:
+      IMAGE: scorci-desktop:local
+      TAR_NAME: scorci-desktop.tar
+      FILTER: ${{ vars.NIGHTLY_APP_CONTAINER_FILTER || 'g57crpqxgmnmwbr4qgwpkpu0' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build desktop image
+        run: |
+          docker build \
+            --target microsandbox \
+            -t "$IMAGE" \
+            -f infra/e2b/desktop-template/e2b.Dockerfile \
+            infra/e2b/desktop-template
+
+      - name: Save image tar
+        run: docker save "$IMAGE" -o "$RUNNER_TEMP/$TAR_NAME"
+
+      - name: Find nightly app container
+        run: |
+          names="$(docker ps --filter "name=${FILTER}" --format '{{.Names}}')"
+          name="${names%%$'\n'*}"
+          if [ -z "$name" ]; then
+            echo "No running container matched name filter '${FILTER}'." >&2
+            echo "Set the Actions variable NIGHTLY_APP_CONTAINER_FILTER to the nightly app container name." >&2
+            exit 1
+          fi
+          printf '%s\n' "$name" > "$RUNNER_TEMP/nightly-container"
+
+      - name: Load image into the nightly container
+        run: |
+          container="$(cat "$RUNNER_TEMP/nightly-container")"
+          docker cp "$RUNNER_TEMP/$TAR_NAME" "${container}:/tmp/${TAR_NAME}"
+          docker exec "$container" \
+            /app/node_modules/.bin/msb image load \
+            -i "/tmp/${TAR_NAME}" \
+            -t "$IMAGE"
+          docker exec "$container" rm -f "/tmp/${TAR_NAME}"
+
+      - name: List loaded images
+        run: |
+          container="$(cat "$RUNNER_TEMP/nightly-container")"
+          docker exec "$container" /app/node_modules/.bin/msb image ls
+
+      - name: Remove the tar inside the container
+        if: always()
+        run: |
+          record="$RUNNER_TEMP/nightly-container"
+          if [ ! -f "$record" ]; then
+            exit 0
+          fi
+          container="$(cat "$record")"
+          if [ -z "$container" ]; then
+            exit 0
+          fi
+          docker exec "$container" rm -f "/tmp/${TAR_NAME}"
+
+      - name: Remove the tar on the runner
+        if: always()
+        run: rm -f "$RUNNER_TEMP/$TAR_NAME"
+
+      - name: Prune dangling images
+        if: always()
+        run: docker image prune -f

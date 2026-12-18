@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openbox_menu xmlns="http://openbox.org/3.4/menu">
+  <menu id="root-menu" label="scorci">
+    <item label="Browser">
+      <action name="Execute">
+        <command>/usr/local/bin/scorci-ensure-browser</command>
+      </action>
+    </item>
+    <item label="Terminal">
+      <action name="Execute">
+        <command>xfce4-terminal</command>
+      </action>
+    </item>
+    <item label="Workspace Files">
+      <action name="Execute">
+        <command>pcmanfm /home/agent/workspace</command>
+      </action>
+    </item>
+    <item label="Notes Folder">
+      <action name="Execute">
+        <command>xfce4-terminal --title=notes -e "bash -lc 'cd /home/agent/notes &amp;&amp; exec bash'"</command>
+      </action>
+    </item>
+    <separator/>
+    <item label="Toggle Paper / Ink Theme">
+      <action name="Execute">
+        <command>/usr/local/bin/scorci-theme toggle</command>
+      </action>
+    </item>
+    <item label="Reconfigure Openbox">
+      <action name="Reconfigure"/>
+    </item>
+  </menu>
+</openbox_menu>
